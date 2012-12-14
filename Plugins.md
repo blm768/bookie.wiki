@@ -3,7 +3,7 @@
 All Bookie plugins are modules that are dynamically included into Bookie's classes.
 
 ## Senders
-A sender plugin provides a data source for a Bookie::Sender object.
+A sender plugin provides a data source for a `Bookie::Sender` object.
 
 All sender plugins are stored under <tt>bookie/senders</tt>.
 
