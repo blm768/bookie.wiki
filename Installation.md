@@ -8,7 +8,7 @@ Before configuring Bookie, you should have an empty database set up for Bookie t
 
 ## Configuration
 
-The next step is to create the configuration file for Bookie. The format is described on the [Configuration format](Configuration-format) page.
+The next step is to create the configuration file for Bookie. The format is described on the [Configuration format](Configuration-format) page. The default location of the file is `/etc/bookie/config.json`.
 
 ### Example
 
@@ -24,3 +24,11 @@ The next step is to create the configuration file for Bookie. The format is desc
       "Cores"         : 4,
       "Memory"        : 1000000000
     }
+
+## Create tables
+
+To create the tables for the database, execute the command `bookie-create-tables`.
+
+## Set up cron jobs
+
+Bookie is designed to 
