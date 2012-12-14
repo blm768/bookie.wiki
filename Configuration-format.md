@@ -12,7 +12,7 @@ Configuration information for Bookie is stored in a JSON file with the following
 - "System type": The type of system (required)
   - "standalone": a standalone machine
   - "torque_cluster": the head of a TORQUE cluster
-  - Other values are possible depending on which [sender plugins](Plugins) are installed.
+  - Other values are possible depending on which [sender plugins](Plugins#included_senders) are installed.
 - "Hostname": the system's hostname (required)
 - "Maximum idle": the maximum number of days that a system can be idle without a warning being produced (optional)
   - Defaults to 3
