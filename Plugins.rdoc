@@ -34,7 +34,7 @@ Sender plugins contain the following methods:
   For example, the <tt>'standalone'</tt> sender plugin has a <tt>system_type_name</tt>
   of "Standalone".
 
-===Included sender plugins
+===<a id="included_senders"></a>Included sender plugins
 - <tt>standalone</tt>: processes data from standalone Linux machines using acct(5)-formatted files (i.e. pacct)
 - <tt>torque_cluster</tt>: processes data from TORQUE logs ($TORQUEROOT/server_priv/accounting/YYYYMMDD)
 
