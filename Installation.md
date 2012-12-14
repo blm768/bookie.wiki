@@ -31,7 +31,7 @@ To create the tables for the database, execute the command `bookie-create-tables
 ## Set up cron jobs
 Bookie is designed to work with a scheduling system such as `cron`. There are two main steps to follow when setting up the `cron` jobs:
 
-### Schedule `bookie-send`
+### Schedule [`bookie-send`](Tools#wiki-send)
 A `cron` script should be set up to run the `bookie-send` command once per day, passing the name of the file containing the previous day's job records as the first argument. Other time intervals are possible, but they require more work and are beyond the scope of this document.
 
 It is also possible to write a Ruby script instead of a shell script. For example, the following code could be used to send data from TORQUE cluster logs:
