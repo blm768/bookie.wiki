@@ -18,7 +18,7 @@ Sender plugins contain the following methods:
   - `start_time`: the job's start time
   - `wall_time`: the job's elapsed wall time
   - `cpu_time`: the job's used CPU time
-  - `memory`: the job's used memory (See <tt>memory_stat_type</tt> below.)
+  - `memory`: the job's used memory (See `memory_stat_type` below.)
   - `exit_code`: the job's exit code
   
   The job class should also include the Bookie::ModelHelpers module or provide an equivalent
@@ -27,17 +27,17 @@ Sender plugins contain the following methods:
 - `memory_stat_type()`
   The type of memory statistic that is present in this system's job records
   
-  Should be one of :max, :avg, or :unknown
+  Should be one of `:max`, `:avg`, or `:unknown`
 
 - `system_type_name()`
   The name of the system type that jobs from this system will have
   
-  For example, the `'standalone'` sender plugin has a `system_type_name`
+  For example, the `standalone` sender plugin has a `system_type_name`
   of "Standalone".
 
 ###<a id="included_senders"></a> Included sender plugins
-- `standalone`: processes data from standalone Linux machines using acct(5)-formatted files (i.e. pacct)
-- `torque_cluster`: processes data from TORQUE logs ($TORQUEROOT/server_priv/accounting/YYYYMMDD)
+- `standalone`: processes data from standalone Linux machines using acct(5)-formatted files (i.e. `pacct`)
+- `torque_cluster`: processes data from TORQUE logs (`$TORQUEROOT/server_priv/accounting/YYYYMMDD`)
 
 ## Formatters
 A formatter plugin takes information from a Bookie::Formatter object and formats it.
@@ -51,7 +51,7 @@ Formatter plugins contain the following methods:
 - `do_print_summary(field_values)`
   Prints the contents of `field_values`, which is an array of values
   
-  The labels for the values can be found in the array Bookie::Formatter::SUMMARY_FIELD_LABELS.
+  The labels for the values can be found in the array `Bookie::Formatter::SUMMARY_FIELD_LABELS`.
   
 - `do_print_jobs(jobs)`
   Prints a list of all jobs in the query
