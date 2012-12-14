@@ -51,7 +51,7 @@ sender.send_data(filename)
 ```
 
 ### Split the logs
-Bookie is not designed to handle log files that contain records for both new and old jobs. For those files, such as the default Linux process accounting file, the old data must be split off to a new file after each run.
+Bookie is not designed to handle log files that contain records for both new and old jobs. For those files, such as the default Linux process accounting file, the old data must be split off to a new file during each run.
 
 For example, the following script could be used to process Linux accounting data:
 ```ruby
@@ -65,16 +65,16 @@ require 'bookie/sender'
 config = Bookie::Config.new('/etc/bookie/config.json')
 sender = Bookie::Sender.new(config)
 
-sender.send_data('/var/account/pacct')
-
 date = Date.today - 1
 #This code assumes that the /var/account_old directory already exists.
 filename = "/var/account_old/pacct-#{date.strftime('%Y%m%d')}"
-FileUtils.mv('/var/account/pacct', filename)
-#Re-create pacct.
-FileUtils.cp('/dev/null', '/var/account/pacct')
-#Restore accounting. (Moving pacct turned it off.)
-system('accton /var/account/pacct')
+#It might be a good idea to check if the file exists first. Overwriting old logs could be unwise.
+FileUtils.cp('/var/account/pacct', filename)
+#To do: if new entries are added during this time, they will be erased. That's bad...
+#Clear out the file.
+File.open('/var/account/pacct') do {}
+
+sender.send_data(filename)
 ```
 
-On systems such as TORQUE, where the logs are already split by day, this extra splitting step is unnecessary.
+On systems such as TORQUE, where the logs are already split by day, this extra splitting step is unnecessary as long as you never send data from the current day's log (to which TORQUE is still writing entries). It is also possible to use a system such as logrotate instead of manually writing code to split the log, but you should make sure to have the scheduling timed so that `bookie-send` always gets the right day's file.
