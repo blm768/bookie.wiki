@@ -1,4 +1,4 @@
-## Database structure
+# Database tables
 
 ## users
 Holds all users who have executed jobs
