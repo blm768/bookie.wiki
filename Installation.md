@@ -8,3 +8,4 @@ Before configuring Bookie, you should have an empty database set up for Bookie t
 
 ## Configuration
 
+The next step is to create the configuration file for Bookie. The format is described on the [Configuration format](Configuration_format) page.
