@@ -3,8 +3,9 @@
 ## Database
 Before configuring Bookie, you should have an empty database set up for Bookie to use. You should also have the correct ActiveRecord database adapter installed. For example, if you are using MySQL, you should run the following command:
 ```
-gem install mysql2
+gem install activerecord-mysql2-adapter
 ```
+You may need to install the header files for your database before installing the adapter.
 
 ## Configuration
 The next step is to create the configuration file for Bookie. The format is described on the [Configuration format](Configuration-format) page. The default location of the file is `/etc/bookie/config.json`; you should normally create it there.
