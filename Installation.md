@@ -74,7 +74,7 @@ filename = "/var/account_old/pacct-#{date.strftime('%Y%m%d')}"
 FileUtils.cp('/var/account/pacct', filename)
 #To do: if new entries are added during this time, they will be erased. That's bad...
 #Clear out the file.
-File.open('/var/account/pacct') do {}
+File.open('/var/account/pacct', 'w') do {}
 
 sender.send_data(filename)
 ```
