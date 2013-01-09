@@ -50,7 +50,7 @@ This should also be done when a system's specifications (number of CPUs, etc.) c
 that a new entry with the correct specifications can be generated.
 
 ### Memory requirements
-Under testing, the memory usage appears to be about 4MB for every 50,000 jobs processed.
+Under testing, the memory usage appears to be about 4MB for every 50,000 jobs processed in a single run.
 
 ## `bookie-create-tables`
 Creates and destroys the database tables that the other programs use
