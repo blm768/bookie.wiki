@@ -24,6 +24,9 @@ In addition to the standard options, the following options are available:
   - CSV (*.csv)
   - Microsoft Excel (*.xls)
 
+### Notes
+All statistics are calculated from the jobs that were entered into the database. If some of the jobs have not made it into the database (i.e. if the job is still running or belongs to a user whose jobs are excluded from tracking), those jobs will not appear in the statistics. Because of this, the statistics shown will probably be somewhat lower than the actual system load.
+
 ##<a id="send"></a> `bookie-send`
 Sends data to the database and decommissions systems
 
