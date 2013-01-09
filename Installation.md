@@ -1,5 +1,8 @@
 #Installation
 
+## Getting the gem
+To obtain the gem with all of the Bookie utilities, simply run the command `gem install bookie-accounting`.
+
 ## Database
 Before configuring Bookie, you should have an empty database set up for Bookie to use. You should also have the correct ActiveRecord database adapter installed. For example, if you are using MySQL, you should run the following command:
 ```
@@ -28,6 +31,9 @@ The next step is to create the configuration file for Bookie. The format is desc
 
 ## Create tables
 To create the tables for the database, execute the command `bookie-create-tables`.
+
+## Set permissions
+Ownership and permissions should be adjusted on the Bookie executables to prevent unauthorized access. A list of executables is available on the [Tools](Tools) page.
 
 ## Set up cron jobs
 Bookie is designed to work with a scheduling system such as `cron`. There are two main steps to follow when setting up the `cron` jobs:
