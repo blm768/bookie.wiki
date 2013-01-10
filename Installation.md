@@ -42,7 +42,22 @@ You need to create an entry for the system in the database before you can record
 Bookie is designed to work with a scheduling system such as `cron`. There are two main steps to follow when setting up the `cron` jobs:
 
 ### Split the logs
-Bookie is not designed to handle log files to which the system is still adding entries. For those files, such as the default Linux process accounting file, the old data must be split off to a new file before each run using a system such as `logrotate`.
+Bookie is not designed to handle log files to which the system is still adding entries. For those files, such as the default Linux process accounting file, the old data must be split off to a new file before each run using a system such as `logrotate`. If you are using `logrotate`, the rotation configuration will probably look something like this:
+
+```none
+/var/log/account/pacct {
+  daily
+  rotate 5
+  #Make the suffix a date rather than a number:
+  dateext
+  prerotate
+    service psacct stop
+  endscript
+  postrotate
+    service psacct start
+  endscript
+}
+```
 
 On systems such as TORQUE, where the logs are already split by day, this extra splitting step is unnecessary as long as you never send data from the current day's log (to which TORQUE is still writing entries).
 
