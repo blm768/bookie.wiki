@@ -48,8 +48,9 @@ Bookie is not designed to handle log files to which the system is still adding e
 /var/log/account/pacct {
   daily
   rotate 5
-  #Make the suffix a date rather than a number:
+  #Make the suffix a date  (i.e. pacct.YYYYMMDD) rather than a number:
   dateext
+  dateformat %Y%m%d
   prerotate
     service psacct stop
   endscript
