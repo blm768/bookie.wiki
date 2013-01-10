@@ -55,7 +55,7 @@ an error.
 Whenever a system is taken off the network, it should be marked in the database as
 decommissioned so it is not factored into the calculations for total available resources.
 This should also be done when a system's specifications (number of CPUs, etc.) change so
-that a new entry with the correct specifications can be generated.
+that a new entry with the correct specifications can be created.
 
 ### Memory requirements
 Under testing, the memory usage appears to be about 4MB for every 50,000 jobs processed in a single run.
