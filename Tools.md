@@ -36,9 +36,7 @@ Sends data to the database and decommissions systems
 If `filename` is specified, the contents of that file will be sent to the database.
 
 In addition to the standard options, the following options are available:
-- `--create [HOSTNAME [TIME]]`: Creates an entry in the database using the provided `hostname`
-
-  The `hostname` defaults to this system's hostname.
+- `--create [TIME]`: Creates an entry in the database using information from the configuration file
   
   The given `time` is used as the starting time to calculate statistics such as available/used CPU time and should be at or before the start times of all of this system's jobs that will be recorded. The default is the current time.
 - `--decommission [HOSTNAME [TIME]]`: Marks the system with the given `hostname`
