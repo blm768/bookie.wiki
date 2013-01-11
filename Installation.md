@@ -57,6 +57,8 @@ If you are using `logrotate` on a standalone CentOS machine, the rotation config
     service psacct stop
   endscript
   postrotate
+    cat /dev/null > /var/account/pacct
+    chmod 600 /var/account/pacct
     service psacct start
   endscript
 }
