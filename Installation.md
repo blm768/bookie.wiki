@@ -50,6 +50,7 @@ If you are using `logrotate` on a standalone CentOS machine, the rotation config
 /var/account/pacct {
   daily
   rotate 5
+  create 600 root root
   #Make the suffix a date  (i.e. pacct.YYYYMMDD) rather than a number:
   dateext
   dateformat %Y%m%d
@@ -57,8 +58,6 @@ If you are using `logrotate` on a standalone CentOS machine, the rotation config
     service psacct stop
   endscript
   postrotate
-    cat /dev/null > /var/account/pacct
-    chmod 600 /var/account/pacct
     service psacct start
   endscript
 }
