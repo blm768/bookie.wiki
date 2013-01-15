@@ -3,6 +3,8 @@
 ## Getting the gem
 To obtain the gem with all of the Bookie utilities, simply run the command `gem install bookie-accounting`.
 
+(Note: this will only actually work after I push this out to RubyGems. For now, you'll want to clone the repository and do a `rake install`.)
+
 ## Database
 Before configuring Bookie, you should have an empty database set up for Bookie to use. You should also have the correct ActiveRecord database adapter installed. For example, if you are using MySQL, you should run the following command:
 ```
