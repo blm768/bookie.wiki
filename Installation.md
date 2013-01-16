@@ -1,16 +1,22 @@
 #Installation
 
+## Prerequisites
+You must have GCC and the development packages for Ruby on your system in order to install Bookie.
+
 ## Getting the gem
-To obtain the gem with all of the Bookie utilities, simply run the command `gem install bookie-accounting`.
+To install the Bookie utilities, simply run the command `gem install bookie-accounting`.
 
 (Note: this will only actually work after I push this out to RubyGems. For now, you'll want to clone the repository and do a `rake install`.)
+
+## Set permissions
+Ownership and permissions should be adjusted on the Bookie executables to prevent unauthorized access. A list of executables is available on the [Tools](Tools) page.
 
 ## Database
 Before configuring Bookie, you should have an empty database set up for Bookie to use. You should also have the correct ActiveRecord database adapter installed. For example, if you are using MySQL, you should run the following command:
 ```
 gem install activerecord-mysql2-adapter
 ```
-You may need to install the header files for your database before installing the adapter.
+If the installation fails, you may need to install the header files for your database.
 
 ## Configuration
 The next step is to create the configuration file for Bookie. The format is described on the [Configuration format](Configuration-format) page. The default location of the file is `/etc/bookie/config.json`; you should normally create it there.
@@ -32,10 +38,7 @@ The next step is to create the configuration file for Bookie. The format is desc
 ```
 
 ## Create tables
-To create the tables for the database, execute the command `bookie-create-tables`.
-
-## Set permissions
-Ownership and permissions should be adjusted on the Bookie executables to prevent unauthorized access. A list of executables is available on the [Tools](Tools) page.
+If the database is empty, execute the command `bookie-create-tables` to perform the initial database setup.
 
 ## Register the system
 You need to create an entry for the system in the database before you can record any of its jobs. See the [page on managing systems](Managing-systems) for more details.
@@ -52,8 +55,12 @@ If you are using `logrotate` on a standalone CentOS machine, the rotation config
 /var/account/pacct {
   daily
   rotate 5
+  compress
+  #This is important; Bookie can't yet read compressed files.
+  #We need at least one day's worth of uncompressed data.
+  delaycompress
   create 0600 root root
-  #Make the suffix a date  (i.e. pacct.YYYYMMDD) rather than a number:
+  #Make the suffix a date (YYYYMMDD) rather than a number:
   dateext
   dateformat %Y%m%d
   prerotate
@@ -70,4 +77,11 @@ The script for Ubuntu (and probably other Debian-based systems) is similar, but 
 On systems such as TORQUE, where the logs are already split by day, this extra splitting step is unnecessary as long as you never send data from the current day's log (to which TORQUE is still writing entries).
 
 ### Schedule [`bookie-send`](Tools#wiki-send)
-A `cron` script should be set up to run the `bookie-send` command once per day, passing the name of the file containing the previous day's job records as the first argument. Other time intervals are possible, but they require more work and are beyond the scope of this document.
+A `cron` script should be set up to run the `bookie-send` command at some point after the rotation is over, passing the name of the file containing the previous day's job records as the first argument. Other time intervals are possible, but they require more work and are beyond the scope of this document.
+
+Here's an example of a working crontab entry (assuming that `logrotate` is always finished by 1:00 AM):
+
+```none
+0 1 * * * bookie-send pacct`date \%Y\%m\%d`
+```
+
