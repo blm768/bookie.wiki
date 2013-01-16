@@ -79,7 +79,7 @@ On systems such as TORQUE, where the logs are already split by day, this extra s
 ### Schedule [`bookie-send`](Tools#wiki-send)
 A `cron` script should be set up to run the `bookie-send` command at some point after the rotation is over, passing the name of the file containing the previous day's job records as the first argument. Other time intervals are possible, but they require more work and are beyond the scope of this document.
 
-Here's an example of a working crontab entry (assuming that `logrotate` is always finished by 1:00 AM):
+Here's an example of a working crontab entry (assuming that `logrotate` is always started at or after 12:00 AM and finished by 1:00 AM):
 
 ```none
 0 1 * * * bookie-send pacct`date \%Y\%m\%d`
