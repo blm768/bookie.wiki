@@ -1,7 +1,7 @@
 #Installation
 
 ## Prerequisites
-You must have GCC and the development packages for Ruby on your system in order to install Bookie.
+You must have GCC and the development packages for Ruby and MySQL on your system in order to install Bookie.
 
 ## Getting the gem
 To install the Bookie utilities, simply run the command `gem install bookie_accounting`.
