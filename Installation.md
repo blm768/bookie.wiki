@@ -4,7 +4,7 @@
 You must have GCC and the development packages for Ruby on your system in order to install Bookie.
 
 ## Getting the gem
-To install the Bookie utilities, simply run the command `gem install bookie-accounting`.
+To install the Bookie utilities, simply run the command `gem install bookie_accounting`.
 
 ## Set permissions
 Ownership and permissions should be adjusted on the Bookie executables to prevent unauthorized access. A list of executables is available on the [Tools](Tools) page.
