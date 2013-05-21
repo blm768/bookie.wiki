@@ -50,3 +50,15 @@ Holds all jobs that have been reported
 - memory (integer): the memory (in KB) used by the job
   - The exact meaning is dependent on the system type's memory_stat_type field
 - exit_code (integer): the job's exit code
+
+## job_summaries
+Cached summaries of job data
+
+### Fields
+- user (foreign key): the user who executed the jobs
+- system (foreign key): the system on which the jobs were executed
+- date (date): the date for which the summary was made
+  - Date boundaries are at 00:00:00 UTC, not at midnight in the local time zone.
+- command_name (varchar): the name of the executed command
+- cpu_time (integer): the total CPU time (in seconds) for the summarized jobs
+- memory_time (integer): the total memory time (wall time * memory usage) in KB*s
