@@ -19,7 +19,7 @@ Holds all groups that have executed jobs
 ## systems
 Holds all systems that have reported jobs
 
-If a system's specifications are changed, it must be marked as decommissioned and allowed to create a new entry with the updated specifications. There may only be one active system (with a non-NULL end_time) for each hostname at a time.
+If a system's specifications are changed, the current entry must be marked as decommissioned, and the user must create a new entry with the updated specifications. There may only be one active system (with a non-NULL end_time) at a time for each hostname.
 
 ### Fields
 - name (varchar): the system's name (i.e. hostname)
