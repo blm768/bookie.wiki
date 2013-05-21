@@ -22,7 +22,7 @@ Sender plugins contain the following methods:
   - `exit_code`: the job's exit code
   
   The job class should also include the Bookie::ModelHelpers module or provide equivalent
-  `#to_model` and `end_time` methods.
+  `#to_model` and `#end_time` methods.
 
 - `memory_stat_type()`
   The type of memory statistic that is present in this system's job records
