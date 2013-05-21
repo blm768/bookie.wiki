@@ -21,8 +21,8 @@ Sender plugins contain the following methods:
   - `memory`: the job's used memory (See `memory_stat_type` below.)
   - `exit_code`: the job's exit code
   
-  The job class should also include the Bookie::ModelHelpers module or provide an equivalent
-  to_model method.
+  The job class should also include the Bookie::ModelHelpers module or provide equivalent
+  `#to_model` and `end_time` methods.
 
 - `memory_stat_type()`
   The type of memory statistic that is present in this system's job records
@@ -38,6 +38,9 @@ Sender plugins contain the following methods:
 ###<a id="included_senders"></a> Included sender plugins
 - `standalone`: processes data from standalone Linux machines using acct(5)-formatted files (i.e. `pacct`)
 - `torque_cluster`: processes data from TORQUE logs (`$TORQUEROOT/server_priv/accounting/YYYYMMDD`)
+
+### Important notes
+Bookie currently assumes that `each_job` yields the jobs in ascending order of end time. If this is not the case, some operations may "misbehave".
 
 ## Formatters
 A formatter plugin takes information from a Bookie::Formatter object and formats it.
