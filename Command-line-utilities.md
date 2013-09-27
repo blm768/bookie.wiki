@@ -1,5 +1,3 @@
-# Command-line utilities
-
 ## Standard options
 Unless otherwise specified, every tool accepts these options:
 - `-c CONFIG_FILE`: specifies a configuration file to use
