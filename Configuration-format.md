@@ -1,5 +1,3 @@
-# Configuration format
-
 Configuration information for Bookie is stored in a JSON file with the following fields:
 - "Database type": the type of database to be used (required)
   - Corresponds to ActiveRecord database adapter name
