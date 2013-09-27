@@ -1,7 +1,7 @@
 The `bookie-send` tool is used to manage systems in the database. There are two main operations that may be performed on a system, creation and decommissioning.
 
 ## Creation
-The `--create` option is used to create an entry in the database for a given system. See the [Tools](Tools) page for more information.
+The `--create` option is used to create an entry in the database for a given system. See the [command line utilities](Command line utilities) page for more information.
 
 ## Decommissioning
 The `--decommission` option is used to mark a system as decommissioned. Before decommissioning, you should make sure that all jobs have been recorded in the database.
