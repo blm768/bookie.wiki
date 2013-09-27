@@ -8,7 +8,7 @@ All sender plugins are stored under <tt>bookie/senders</tt>.
 Sender plugins contain the following methods:
 - `each_job(filename) { |job| ... }`
 
-  Yields each job in the given file (*in ascending order of end time*)
+  Yields each job in the given file *(in ascending order of end time)*
   
   The job object may be of any class, but it must have the following attributes:
   - `user_name`: the name of the user who ran the job
