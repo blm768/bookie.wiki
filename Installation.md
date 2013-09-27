@@ -1,5 +1,3 @@
-#Installation
-
 ## Prerequisites
 You must have GCC and the development packages for Ruby and MySQL on your system in order to install Bookie.
 
