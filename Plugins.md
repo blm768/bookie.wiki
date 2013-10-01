@@ -35,7 +35,7 @@ Sender plugins contain the following methods:
     For example, the `standalone` sender plugin has a `system_type_name`
   of "Standalone".
 
-###<a id="included_senders"></a> Included sender plugins
+### Included sender plugins
 - `standalone`: processes data from standalone Linux machines using acct(5)-formatted files (i.e. `pacct`)
 - `torque_cluster`: processes data from TORQUE logs (`$TORQUEROOT/server_priv/accounting/YYYYMMDD`)
 
