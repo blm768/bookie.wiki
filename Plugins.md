@@ -36,7 +36,7 @@ Sender plugins contain the following methods:
   of "Standalone".
 
 ### Included sender plugins
-- `standalone`: processes data from standalone Linux machines using acct(5)-formatted files (i.e. `pacct`)
+- `standalone`: processes data from standalone Linux machines using `acct(5)`-formatted files (such as from `pacct`)
 - `torque_cluster`: processes data from TORQUE logs (`$TORQUEROOT/server_priv/accounting/YYYYMMDD`)
 
 ### Important notes
