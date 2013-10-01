@@ -10,7 +10,7 @@ Configuration information for Bookie is stored in a JSON file with the following
 - "System type": The type of system (required)
   - "standalone": a standalone machine
   - "torque_cluster": the head of a TORQUE cluster
-  - Other values are possible depending on which [sender plugins](Plugins#wiki-included_senders) are installed.
+  - Other values are possible depending on which [sender plugins](Plugins#included-sender-plugins) are installed.
 - "Hostname": the system's hostname (required)
 - "Cores": the number of cores in the system (required)
 - "Memory": the amount of memory (in KB) in the system (required)
