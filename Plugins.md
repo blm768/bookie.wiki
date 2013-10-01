@@ -7,30 +7,32 @@ All sender plugins are stored under <tt>bookie/senders</tt>.
 
 Sender plugins contain the following methods:
 - `each_job(filename) { |job| ... }`
+    Yields each job in the given file *(in ascending order of end time)*
+  
+    The job object may be of any class, but it must have a `#to_model` method that returns a `Bookie::Database::Job` with all scalar fields filled in. (However, there is no need to set both `wall_time` and `end_time` because the model calculates `end_time` from `wall_time`.)
 
-  Yields each job in the given file *(in ascending order of end time)*
-  
-  The job object may be of any class, but it must have the following attributes:
-  - `user_name`: the name of the user who ran the job
-  - `group_name`: the group name of the user who ran the job
-  - `start_time`: the job's start time
-  - `wall_time`: the job's elapsed wall time
-  - `cpu_time`: the job's used CPU time
-  - `memory`: the job's used memory (See `memory_stat_type` below.)
-  - `exit_code`: the job's exit code
-  
-  The job class should also include the Bookie::ModelHelpers module or provide equivalent
-  `#to_model` and `#end_time` methods.
+    For convenience, the object can include the `Bookie::ModelHelpers` module, which provides the `#to_model` method. To use this module, the object must have the following attributes:
+    - `start_time`: the job's start time
+    - either:
+        - `wall_time`: the job's elapsed wall time, or
+        - `end_time`: the job's end time
+    - `cpu_time`: the job's used CPU time
+    - `memory`: the job's used memory (See `memory_stat_type` below.)
+    - `exit_code`: the job's exit code
+
+    In addition, the job object must have the following attributes:
+    - `user_name`: the name of the user who ran the job
+    - `group_name`: the group name of the user who ran the job
 
 - `memory_stat_type()`
-  The type of memory statistic that is present in this system's job records
+    The type of memory statistic that is present in this system's job records
   
-  Should be one of `:max`, `:avg`, or `:unknown`
+    Should be one of `:max`, `:avg`, or `:unknown`
 
 - `system_type_name()`
-  The name of the system type that jobs from this system will have
+    The name of the system type that jobs from this system will have
   
-  For example, the `standalone` sender plugin has a `system_type_name`
+    For example, the `standalone` sender plugin has a `system_type_name`
   of "Standalone".
 
 ###<a id="included_senders"></a> Included sender plugins
