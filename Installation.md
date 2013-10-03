@@ -1,18 +1,25 @@
-## Prerequisites
-You must have GCC and the development packages for Ruby and MySQL on your system in order to install Bookie.
-
 ## Getting the gem
-To install the Bookie utilities, simply run the command `gem install bookie_accounting`.
+###RubyGems
+To install the Bookie utilities, run the command `gem install bookie_accounting`.
+
+You must have GCC and the development packages for Ruby and MySQL on your system.
+
+###Full-stack installation
+The [omibus-bookie_accounting](https://github.com/blm768/omnibus-bookie_accounting) project contains an [Omnibus](https://github.com/opscode/omnibus-ruby) project that can be used to create a full-stack installation package for many systems. See its page for more details.
 
 ## Set permissions
-Ownership and permissions should be adjusted on the Bookie executables to prevent unauthorized access. A list of executables is available on the [Tools](Tools) page.
+Ownership and permissions can be adjusted on the Bookie executables to prevent unauthorized access, but doing so is not strictly necessary if the Bookie configuration file is only readable by root or another privileged user. By default, the full-stack installer makes the configuration file readable only to the root user.
 
 ## Database
-Before configuring Bookie, you should have an empty database set up for Bookie to use. You should also have the correct ActiveRecord database adapter installed. For example, if you are using MySQL, you should run the following command:
+Before configuring Bookie, you should have an empty database set up for Bookie to use. You should also have the correct ActiveRecord database adapter installed.
+
+For example, if you are using MySQL and you installed Bookie as a gem, you should run the following command:
 ```
 gem install activerecord-mysql2-adapter
 ```
 If the installation fails, you may need to install the header files for your database.
+
+When using the full-stack installer, the MySQL ActiveRecord adapter is already included.
 
 ## Configuration
 The next step is to create the configuration file for Bookie. The format is described on the [Configuration format](Configuration-format) page. The default location of the file is `/etc/bookie/config.json`; you should normally create it there.
