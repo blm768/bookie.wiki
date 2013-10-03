@@ -50,7 +50,7 @@ You need to create an entry for the system in the database before you can record
 Bookie is designed to work with a scheduling system such as `cron`. There are two main steps to follow when setting up the `cron` jobs:
 
 ### Split the logs
-Bookie is not designed to handle log files to which the system is still adding entries. For those files, such as the default Linux process accounting file, the old data must be split off to a new file before each run using a system such as `logrotate`.
+Bookie is not designed to handle log files that the system is still updating, such as the default Linux process accounting file. To handle these files, the data must be split off to a new file before processing. The easiest method of accompishing this is to use `logrotate`.
 
 If you are using `logrotate` on a standalone CentOS machine, the rotation configuration will probably look something like this:
 
@@ -59,8 +59,8 @@ If you are using `logrotate` on a standalone CentOS machine, the rotation config
   daily
   rotate 5
   compress
-  #This is important; Bookie can't yet read compressed files.
-  #We need at least one day's worth of uncompressed data.
+  #Bookie can't yet read compressed files, so we need
+  #at least one day's worth of uncompressed data.
   delaycompress
   create 0600 root root
   #Make the suffix a date (YYYYMMDD) rather than a number:
@@ -80,9 +80,9 @@ The script for Ubuntu (and probably other Debian-based systems) is similar, but 
 On systems such as TORQUE, where the logs are already split by day, this extra splitting step is unnecessary as long as you never send data from the current day's log (to which TORQUE is still writing entries).
 
 ### Schedule [`bookie-send`](Tools#wiki-send)
-A `cron` script should be set up to run the `bookie-send` command at some point after the rotation is over, passing the name of the file containing the previous day's job records as the first argument. Other time intervals are possible, but they require more work and are beyond the scope of this document.
+A `cron` script should be set up to run the `bookie-send` command at some point after the log rotation is over, passing the name of the most recently rotated file.
 
-Here's an example of a working crontab entry (assuming that `logrotate` is always started at or after 12:00 AM and finished by 1:00 AM):
+Here's an example of a working crontab entry (assuming that `logrotate` uses the naming convention `pacctYYYYMMDD` and is always started at or after 12:00 AM and finished by 1:00 AM):
 
 ```none
 0 1 * * * bookie-send pacct`date \%Y\%m\%d`
