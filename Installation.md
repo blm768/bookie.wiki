@@ -1,3 +1,6 @@
+##Notes
+Much of the Bookie code is in an experimental state. Don't deploy it to production environments yet!
+
 ## Getting the gem
 ###RubyGems
 To install the Bookie utilities, run the command `gem install bookie_accounting`.
