@@ -2,7 +2,9 @@
 ###RubyGems
 To install the Bookie utilities, run the command `gem install bookie_accounting`.
 
-You must have GCC and the development packages for Ruby and MySQL on your system.
+You must have GCC and the development packages for Ruby on your system.
+
+Also install the correct ActiveRecord connection adapter for your database.
 
 ###Full-stack installation
 The [omibus-bookie_accounting](https://github.com/blm768/omnibus-bookie_accounting) project contains an [Omnibus](https://github.com/opscode/omnibus-ruby) project that can be used to create a full-stack installation package for many systems. See its page for more details.
