@@ -1,18 +1,8 @@
 ## users
 Holds all users who have executed jobs
 
-If a user changes groups, a new entry is created with the same username but a different group.
-The old entry is retained so that older records have access to it.
-
 ### Fields
 - name (varchar): the user's name
-- group (foreign key): the user's group
-
-## groups
-Holds all groups that have executed jobs
-
-### Fields
-- name(varchar): the group name
 
 ## systems
 Holds all systems that have reported jobs
@@ -43,7 +33,7 @@ Holds all jobs that have been reported
 - start_time (time): the time that the job started
 - end_time (time): the time that the job ended
 - wall_time (integer): the number of seconds that the job executed
-  - With the start_time and end_time fields, this is somewhat redundant, but it could be useful for queries.
+  - With the start_time and end_time fields, this is somewhat redundant, but it's useful for queries.
 - cpu_time (integer): the number of seconds of CPU time used by the job
 - memory (integer): the memory (in KB) used by the job
   - The exact meaning is dependent on the system type's memory_stat_type field
