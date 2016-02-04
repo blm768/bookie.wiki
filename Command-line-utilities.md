@@ -13,7 +13,6 @@ Retrieves summaries and other data from the database
 In addition to the standard options, the following options are available:
 - `-d, --details`: include a list of all jobs in the data set
 - `-u, --user NAME`: filter by username
-- `-g, --group NAME`: filter by group
 - `-s, --system HOSTNAME`: filter by system
 - `-t, --type TYPE`: filter by system type
 - `-r, --time BEGIN,END`: filter by a time range
