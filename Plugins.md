@@ -13,9 +13,7 @@ Sender plugins contain the following methods:
 
     For convenience, the object can include the `Bookie::ModelHelpers` module, which provides the `#to_model` method. To use this module, the object must have the following attributes:
     - `start_time`: the job's start time
-    - either:
-        - `wall_time`: the job's elapsed wall time, or
-        - `end_time`: the job's end time
+    - `wall_time`: the job's elapsed wall time
     - `cpu_time`: the job's used CPU time
     - `memory`: the job's used memory (See `memory_stat_type` below.)
     - `exit_code`: the job's exit code
