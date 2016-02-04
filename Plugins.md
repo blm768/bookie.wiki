@@ -20,7 +20,6 @@ Sender plugins contain the following methods:
 
     In addition, the job object must have the following attributes:
     - `user_name`: the name of the user who ran the job
-    - `group_name`: the group name of the user who ran the job
 
 - `memory_stat_type()`
     The type of memory statistic that is present in this system's job records
