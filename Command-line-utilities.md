@@ -2,6 +2,7 @@
 Unless otherwise specified, every tool accepts these options:
 - `-c CONFIG_FILE`: specifies a configuration file to use
   - The default location of the configuration file is `/etc/bookie/config.json`.
+- `-h` or `--help`: displays the command's syntax
 
 ## `bookie-data`
 Retrieves summaries and other data from the database
@@ -56,10 +57,8 @@ that a new entry with the correct specifications can be created.
 ### Memory requirements
 Under testing, the memory usage appears to be about 4MB for every 50,000 jobs processed in a single run.
 
-## `bookie-create-tables`
-Creates and destroys the database tables that the other programs use
+## `bookie-migrate`
+Performs database migrations
 
 In addition to the standard options, the following options are available:
-- `--drop`: drops all tables, prompting the use for confirmation first
-
-If the `--drop` argument is not supplied, the tables are created instead.
+- `-v VERSION`: specifies the target database version
