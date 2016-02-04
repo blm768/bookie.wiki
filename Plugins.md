@@ -9,11 +9,13 @@ Sender plugins contain the following methods:
 - `each_job(filename) { |job| ... }`
     Yields each job in the given file *(in ascending order of end time)*
   
-    The job object may be of any class, but it must have a `#to_record` method that returns a `Bookie::Database::Job` with all scalar fields filled in.
+    The job object may be of any class, but it must have a `#to_model` method that returns a `Bookie::Database::Job` with all scalar fields filled in. (However, there is no need to set both `wall_time` and `end_time` because the model calculates `end_time` from `wall_time`.)
 
-    For convenience, the object can include the `Bookie::ModelHelpers` module, which provides the `#to_record` method. To use this module, the object must have the following attributes:
+    For convenience, the object can include the `Bookie::ModelHelpers` module, which provides the `#to_model` method. To use this module, the object must have the following attributes:
     - `start_time`: the job's start time
-    - `end_time`: the job's end time
+    - either:
+        - `wall_time`: the job's elapsed wall time, or
+        - `end_time`: the job's end time
     - `cpu_time`: the job's used CPU time
     - `memory`: the job's used memory (See `memory_stat_type` below.)
     - `exit_code`: the job's exit code
