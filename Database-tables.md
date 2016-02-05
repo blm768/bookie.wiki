@@ -24,7 +24,7 @@ Holds all system types
 - name (varchar): the name of the type
 - memory_stat_type (integer): a code representing the type of memory statistic that the machine enters in the database (i.e. maximum, average, etc.)
 
-### jobs
+## jobs
 Holds all jobs that have been reported
 
 ### Fields
