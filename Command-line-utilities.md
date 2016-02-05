@@ -25,7 +25,7 @@ In addition to the standard options, the following options are available:
 ## Notes
 All statistics are calculated from the jobs that were entered into the database. If some of the jobs have not made it into the database (i.e. if the job is still running or belongs to a user whose jobs are excluded from tracking), those jobs will not appear in the statistics. Because of this, the statistics shown will probably be somewhat lower than the actual system load. If filters are applied to the data, the statistics will be calculated using only the jobs that pass through the filters, not all jobs that ran during the specified interval.
 
-#<a id="send"></a> `bookie-send`
+# `bookie-send`
 Sends data to the database and decommissions systems
 
 ## Usage
@@ -34,7 +34,7 @@ Sends data to the database and decommissions systems
 If `filename` is specified, the contents of that file will be sent to the database.
 
 In addition to the standard options, the following options are available:
-- `--create [TIME]`: Creates an entry in the database using information from the configuration file
+- `--create [TIME]`: Creates a system entry in the database using information from the configuration file
   
   The given `time` is used as the starting time to calculate statistics such as available/used CPU time and should be at or before the start times of all of this system's jobs that will be recorded. The default is the current time.
 - `--decommission [HOSTNAME [TIME]]`: Marks the system with the given `hostname`
