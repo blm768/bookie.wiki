@@ -1,21 +1,21 @@
-##Notes
+# Notes
 Much of the Bookie code is in an experimental state. Don't deploy it to production environments yet!
 
-## Getting the gem
-###RubyGems
+# Getting the gem
+## RubyGems
 To install the Bookie utilities, run the command `gem install bookie_accounting`.
 
 You must have GCC and the development packages for Ruby on your system.
 
 Also install the correct ActiveRecord connection adapter for your database.
 
-###Full-stack installation
+## Full-stack installation
 The [omibus-bookie_accounting](https://github.com/blm768/omnibus-bookie_accounting) project contains an [Omnibus](https://github.com/opscode/omnibus-ruby) project that can be used to create a full-stack installation package for many systems. See its page for more details.
 
-## Set permissions
+# Set permissions
 Ownership and permissions can be adjusted on the Bookie executables to prevent unauthorized access, but doing so is not strictly necessary if the Bookie configuration file is only readable by root or another privileged user. By default, the full-stack installer makes the configuration file readable only to the root user.
 
-## Database
+# Database
 Before configuring Bookie, you should have an empty database set up for Bookie to use. You should also have the correct ActiveRecord database adapter installed.
 
 For example, if you are using MySQL and you installed Bookie as a gem, you should run the following command:
@@ -26,10 +26,10 @@ If the installation fails, you may need to install the header files for your dat
 
 When using the full-stack installer, the MySQL ActiveRecord adapter is already included.
 
-## Configuration
+# Configuration
 The next step is to create the configuration file for Bookie. The format is described on the [Configuration format](Configuration-format) page. The default location of the file is `/etc/bookie/config.json`; you should normally create it there.
 
-### Example
+## Example
 ```json
 {
   "Database type" : "mysql2",
@@ -45,16 +45,16 @@ The next step is to create the configuration file for Bookie. The format is desc
 }
 ```
 
-## Create tables
-If the database is empty, execute the command `bookie-create-tables` to perform the initial database setup.
+# Create tables
+If the database is empty, execute the command `bookie-migrate` to perform the initial database setup.
 
-## Register the system
+# Register the system
 You need to create an entry for the system in the database before you can record any of its jobs. See the [page on managing systems](Managing-systems) for more details.
 
-## Set up cron jobs
+# Set up cron jobs
 Bookie is designed to work with a scheduling system such as `cron`. There are two main steps to follow when setting up the `cron` jobs:
 
-### Split the logs
+## Split the logs
 Bookie is not designed to handle log files that the system is still updating, such as the default Linux process accounting file. To handle these files, the data must be split off to a new file before processing. The easiest method of accompishing this is to use `logrotate`.
 
 If you are using `logrotate` on a standalone CentOS machine, the rotation configuration will probably look something like this:
