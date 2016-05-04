@@ -1,13 +1,13 @@
-# Standard options
+## Standard options
 Unless otherwise specified, every tool accepts these options:
 - `-c CONFIG_FILE`: specifies a configuration file to use for database parameters
   - The default location of the configuration file is `/etc/bookie/database.rb`.
 - `-h` or `--help`: displays the command's syntax
 
-# `bookie-data`
+## `bookie-data`
 Retrieves summaries and other data from the database
 
-## Usage
+### Usage
 `bookie-data [options]`
 
 In addition to the standard options, the following options are available:
@@ -21,13 +21,13 @@ In addition to the standard options, the following options are available:
 - `-r, --time BEGIN,END`: filter by a time range
 - `-o, --output-file FILENAME`: send CSV formatted output to FILENAME
 
-## Notes
+### Notes
 All statistics are calculated from the jobs that were entered into the database. If some of the jobs have not made it into the database (i.e. if the job is still running or belongs to a user whose jobs are excluded from tracking), those jobs will not appear in the statistics. Because of this, the statistics shown will probably be somewhat lower than the actual system load. If filters are applied to the data, the statistics will be calculated using only the jobs that pass through the filters, not all jobs that ran during the specified interval.
 
-# `bookie-send`
+## `bookie-send`
 Sends data to the database and decommissions systems
 
-## Usage
+### Usage
 `bookie-send [filename] [options]`
 
 If `filename` is specified, the contents of that file will be sent to the database.
@@ -38,8 +38,11 @@ In addition to the standard options, the following options are available:
 
 A `filename` and/or `--create` flag must be provided. Omitting both is an error.
 
-# `bookie-migrate`
+## `bookie-migrate`
 Performs database migrations
+
+### Usage
+`bookie-migrate [options]`
 
 In addition to the standard options, the following options are available:
 - `-v VERSION`: specifies the target database version
