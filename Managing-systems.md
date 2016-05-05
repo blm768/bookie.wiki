@@ -1,10 +1,12 @@
-The `bookie-send` tool is used to manage systems in the database. There are two main operations that may be performed on a system, creation and decommissioning.
+Managing systems is one of the most important components of Bookie system administration. For now, system management involves some manual "database diving".
 
 ## Creation
-The `--create` option is used to create an entry in the database for a given system. See the [command line utilities](Command line utilities) page for more information.
+The `--create` option of `bookie-send` is useful to create an entry in the database for a given system. See the [command line utilities](Command line utilities) page for more information. You may also add the system to the database manually.
+
+You should also create an entry for the system in the `system_capacities` table. Set `start_time` to the time when the system became "available" for accounting purposes, i.e. the time when it was brought online or the time when you started tracking process accounting information for it.
 
 ## Decommissioning
-The `--decommission` option is used to mark a system as decommissioned. Before decommissioning, you should make sure that all jobs have been recorded in the database.
+When a system is decommissioned, set the `end_time` field of its last capacity entry accordingly.
 
 ## Upgrading
-When you upgrade or replace a system, Bookie treats it as a completely new system in the database. You should mark the old system as decommissioned, perform your maintenance, update the configuration file, and create a new entry for the upgraded/replaced system. If you forget to mark the system as decommissioned but still update the configuration file to match the new specifications, Bookie will refuse to record jobs on that system because the database will not have correct information for calculating statistics. You will have to mark the system as decommissioned and create a new entry before you can record new jobs.
+When you upgrade or replace a system, it's important to update its capacity in the database. Set the `end_time` of the system's current capacity entry to the time when you brought it down for maintenance. Then create a new entry and set its `start_time` to the time when the system came back online.
