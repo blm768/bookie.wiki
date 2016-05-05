@@ -11,9 +11,15 @@ If a system's specifications are changed, the current entry must be marked as de
 
 ### Fields
 - name (varchar): the system's name (i.e. hostname)
-- system_type (foreign key): the system's type
-- start_time (time): the time at which the system became active
-- end_time (time): the time at which the system was decommissioned (may be NULL)
+- system_type_id (foreign key): the system's type
+
+## system_capacities
+Contains information about the capacity of each system. This includes a historical record of systems' past capacities, which is important for data analysis.
+
+### Fields
+- system_id (foreign key): the system which this capacity entry describes
+- start_time (time): the time at which this capacity entry came into effect
+- end_time (time): the time at which this capacity entry stopped being in effect (may be NULL)
 - cores (integer): the number of cores on the system
 - memory (integer): the memory (in KB) that the system contains
 
@@ -28,8 +34,8 @@ Holds all system types
 Holds all jobs that have been reported
 
 ### Fields
-- user (foreign key): the user who executed the job
-- system (foreign key): the system on which the job was executed
+- user_id (foreign key): the user who executed the job
+- system_id (foreign key): the system on which the job was executed
 - start_time (time): the time that the job started
 - end_time (time): the time that the job ended
 - wall_time (integer): the number of seconds that the job executed
@@ -43,8 +49,8 @@ Holds all jobs that have been reported
 Cached summaries of job data
 
 ### Fields
-- user (foreign key): the user who executed the jobs
-- system (foreign key): the system on which the jobs were executed
+- user_id (foreign key): the user who executed the jobs
+- system_id (foreign key): the system on which the jobs were executed
 - date (date): the date for which the summary was made
   - Date boundaries are at 00:00:00 UTC, not at midnight in the local time zone.
 - command_name (varchar): the name of the executed command
