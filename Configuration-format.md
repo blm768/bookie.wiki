@@ -1,16 +1,21 @@
-Configuration information for Bookie is stored in a JSON file with the following fields:
-- "Database type": the type of database to be used (required)
-  - Corresponds to ActiveRecord database adapter name
-- "Server": the hostname of the server (required)
-- "Port": the port on which to connect to the server (optional)
-- "Database": the name of the database to use (required)
-- "Username": the username for the database (required)
-- "Password": the password for the database (required)
-- "Excluded users": an array of usernames to be excluded from the database (optional)
-- "System type": The type of system (required)
-  - "standalone": a standalone machine
-  - "torque_cluster": the head of a TORQUE cluster
-  - Other values are possible depending on which [sender plugins](Plugins#included-sender-plugins) are installed.
-- "Hostname": the system's hostname (required)
-- "Cores": the number of cores in the system (required)
-- "Memory": the amount of memory (in KB) in the system (required)
+Configuration information for Bookie is stored in Ruby files which use a custom configuration DSL. The files' format and purposes are described below.
+
+## Database configuration (`/etc/bookie/database.rb`)
+```ruby
+db_type 'mysql'    # the type of database to be used (corresponds to an Active Record connection adapter type)
+server 'localhost' # the database server
+port 8080          # the database port (optional)
+database 'bookie'  # the database name
+username 'blm768'  # the database user
+password 'test'    # the database password
+```
+## Sender configuration (`/etc/bookie/sender.rb`)
+This file contains configuration information used by `bookie-send`.
+
+```ruby
+hostname 'localhost'      # the hostname of the machine with which the sent jobs should be associated
+system_type 'standalone'  # the system's type
+filter_jobs do |job|      # a filter to specify which jobs are actually sent to the database
+  job.user_name != 'root' # example: send only jobs run by non-root users.
+end
+```
